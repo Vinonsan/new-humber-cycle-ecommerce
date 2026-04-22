@@ -3,24 +3,150 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --theme-primary: #121c34;
+  --theme-primary-strong: #1d4ed8;
+  --theme-secondary: #EA580C;
+  --theme-silver: #c0c0c0;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f8fafc;
+  --theme-surface-strong: #e2e8f0;
+  --theme-border: #cbd5e1;
+  --theme-border-strong: #94a3b8;
+  --theme-text-muted: #475569;
+  --theme-text-soft: #64748b;
+  --theme-glass: rgba(255, 255, 255, 0.7);
+  --theme-glass-strong: rgba(255, 255, 255, 0.82);
+  --theme-shadow: 37 99 235;
+}
+
+:root[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --theme-primary: #121c34;
+  --theme-primary-strong: #1d4ed8;
+  --theme-secondary: #EA580C;
+  --theme-silver: #c0c0c0;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f8fafc;
+  --theme-surface-strong: #e2e8f0;
+  --theme-border: #cbd5e1;
+  --theme-border-strong: #94a3b8;
+  --theme-text-muted: #475569;
+  --theme-text-soft: #64748b;
+  --theme-glass: rgba(255, 255, 255, 0.7);
+  --theme-glass-strong: rgba(255, 255, 255, 0.82);
+  --theme-shadow: 37 99 235;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-theme-primary: var(--theme-primary);
+  --color-theme-primary-strong: var(--theme-primary-strong);
+  --color-theme-secondary: var(--theme-secondary);
+  --color-theme-silver: var(--theme-silver);
+  --color-theme-surface: var(--theme-surface);
+  --color-theme-surface-muted: var(--theme-surface-muted);
+  --color-theme-surface-strong: var(--theme-surface-strong);
+  --color-theme-border: var(--theme-border);
+  --color-theme-border-strong: var(--theme-border-strong);
+  --color-theme-text-muted: var(--theme-text-muted);
+  --color-theme-text-soft: var(--theme-text-soft);
+  --color-theme-glass: var(--theme-glass);
+  --color-theme-glass-strong: var(--theme-glass-strong);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    --theme-primary: #3b82f6;
+    --theme-primary-strong: #60a5fa;
+    --theme-secondary: #EA580C;
+    --theme-silver: #9ca3af;
+    --theme-surface: #0f172a;
+    --theme-surface-muted: #111827;
+    --theme-surface-strong: #1e293b;
+    --theme-border: rgba(148, 163, 184, 0.28);
+    --theme-border-strong: rgba(148, 163, 184, 0.44);
+    --theme-text-muted: #cbd5e1;
+    --theme-text-soft: #94a3b8;
+    --theme-glass: rgba(15, 23, 42, 0.56);
+    --theme-glass-strong: rgba(15, 23, 42, 0.72);
+    --theme-shadow: 15 23 42;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  --theme-primary: #3b82f6;
+  --theme-primary-strong: #60a5fa;
+  --theme-secondary: #EA580C;
+  --theme-silver: #9ca3af;
+  --theme-surface: #0f172a;
+  --theme-surface-muted: #111827;
+  --theme-surface-strong: #1e293b;
+  --theme-border: rgba(148, 163, 184, 0.28);
+  --theme-border-strong: rgba(148, 163, 184, 0.44);
+  --theme-text-muted: #cbd5e1;
+  --theme-text-soft: #94a3b8;
+  --theme-glass: rgba(15, 23, 42, 0.56);
+  --theme-glass-strong: rgba(15, 23, 42, 0.72);
+  --theme-shadow: 15 23 42;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
+}
+
+.cta-cycle-particle {
+  animation-name: cycleParticleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.cta-cycle-media {
+  animation: cycleDrift 7.8s ease-in-out infinite;
+}
+
+@keyframes cycleParticleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--cycle-rotate-start, 0deg)) scale(0.92);
+  }
+  25% {
+    transform: translate3d(var(--cycle-drift-x1, 14px), var(--cycle-drift-y1, -18px), 0)
+      rotate(var(--cycle-rotate-mid, 24deg)) scale(var(--cycle-scale-mid, 1.02));
+  }
+  50% {
+    transform: translate3d(var(--cycle-drift-x2, -10px), var(--cycle-drift-y2, -34px), 0)
+      rotate(calc(var(--cycle-rotate-mid, 24deg) + 28deg)) scale(calc(var(--cycle-scale-mid, 1.02) + 0.06));
+  }
+  75% {
+    transform: translate3d(var(--cycle-drift-x3, 12px), var(--cycle-drift-y3, -12px), 0)
+      rotate(var(--cycle-rotate-end, 102deg)) scale(var(--cycle-scale-end, 0.96));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--cycle-rotate-end, 102deg) + 42deg)) scale(0.92);
+  }
+}
+
+@keyframes cycleDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(1.5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
 }

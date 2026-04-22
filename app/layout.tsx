@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteConfig } from "@/app/site-config";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const themeInitScript = `
+  (() => {
+    try {
+      const storedTheme = window.localStorage.getItem("theme");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      const theme =
+        storedTheme === "dark" || storedTheme === "light"
+          ? storedTheme
+          : systemTheme;
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+      document.documentElement.dataset.theme = theme;
+    } catch {
+      document.documentElement.dataset.theme = "light";
+    }
+  })();
+`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
     default: "New Humber House Cycle",
     template: "%s | New Humber House Cycle",
@@ -57,6 +67,9 @@ export const metadata: Metadata = {
     description:
       "Explore the story, style, and craftsmanship behind New Humber House Cycle.",
   },
+  verification: {
+    google: siteConfig.googleSiteVerification || undefined,
+  },
 };
 
 export default function RootLayout({
@@ -65,11 +78,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth`}
-    >
-      <body className="min-h-full bg-stone-50 text-stone-900 antialiased">
+    <html suppressHydrationWarning lang="en" className="h-full scroll-smooth">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-stone-50 text-stone-900 antialiased"
+      >
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {children}
       </body>
     </html>

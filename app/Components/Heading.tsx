@@ -28,6 +28,7 @@ const Heading = ({
         <Badge
           variant="soft"
           tone="primary"
+          showDot
           className="inline-flex w-fit px-4 py-1.5 rounded-full"
         >
           {subtitle}

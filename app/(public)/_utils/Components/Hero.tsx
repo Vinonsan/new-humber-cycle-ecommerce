@@ -31,7 +31,7 @@ export default function HeroSection() {
     <section >
       <div className="grid min-h-screen  items-start  lg:grid-cols-2 ">
         <div className="flex flex-col gap-6 w-full">
-          <Badge variant="soft" tone="primary" className="inline-flex w-fit px-4 py-1.5 rounded-full">
+          <Badge showDot variant="soft" tone="primary" className="inline-flex w-fit px-4 py-1.5 rounded-full">
             New Humber House Cycle
           </Badge>
 

@@ -129,7 +129,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-sm text-white/60 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+        <div className="mx-auto flex  flex-col gap-3 px-6 py-5 text-sm text-white/60  lg:flex-row lg:items-center lg:justify-between ">
           
           <p>© 2026 New Humber House Cycle. All rights reserved.</p>
 

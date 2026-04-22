@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PublicHomePage() {
   return (
-    <main >
+    <main className="flex flex-col gap-16">
 <HeroSection />
 <CategoriesSection />
 <WhyChooseUsSection />

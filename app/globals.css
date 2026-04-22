@@ -106,3 +106,47 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), sans-serif;
 }
+
+.cta-cycle-particle {
+  animation-name: cycleParticleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.cta-cycle-media {
+  animation: cycleDrift 7.8s ease-in-out infinite;
+}
+
+@keyframes cycleParticleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--cycle-rotate-start, 0deg)) scale(0.92);
+  }
+  25% {
+    transform: translate3d(var(--cycle-drift-x1, 14px), var(--cycle-drift-y1, -18px), 0)
+      rotate(var(--cycle-rotate-mid, 24deg)) scale(var(--cycle-scale-mid, 1.02));
+  }
+  50% {
+    transform: translate3d(var(--cycle-drift-x2, -10px), var(--cycle-drift-y2, -34px), 0)
+      rotate(calc(var(--cycle-rotate-mid, 24deg) + 28deg)) scale(calc(var(--cycle-scale-mid, 1.02) + 0.06));
+  }
+  75% {
+    transform: translate3d(var(--cycle-drift-x3, 12px), var(--cycle-drift-y3, -12px), 0)
+      rotate(var(--cycle-rotate-end, 102deg)) scale(var(--cycle-scale-end, 0.96));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--cycle-rotate-end, 102deg) + 42deg)) scale(0.92);
+  }
+}
+
+@keyframes cycleDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(-10px, -14px, 0) rotate(1.5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+}

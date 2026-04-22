@@ -48,7 +48,7 @@ export default function HeroSection() {
   Built for performance, comfort, and long-lasting durability.
           </p>
 
-          <div className="flex flex-wrap gap-4">
+          <div className="flex w-full flex-col md:flex-row gap-4">
             <Button tone="primary" variant="solid" rounded="lg">
               Shop Now
             </Button>

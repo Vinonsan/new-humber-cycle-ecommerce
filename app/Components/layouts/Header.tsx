@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import Button from "@/app/Components/Button";
 import Svg from "@/app/Components/Svg";
 
@@ -18,6 +19,7 @@ const CART_LINK = "/cart";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === "undefined") {
       return "light";
@@ -45,8 +47,16 @@ export default function Header() {
     setTheme(nextTheme);
   }
 
+  function isActiveLink(href: string) {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
+
   return (
-    <header className="sticky top-0 z-50 border-b border-theme-border bg-theme-glass/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-theme-border bg-theme-glass backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-8 py-4 ">
         <Link href="/" className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-theme-border bg-theme-surface shadow-[0_14px_32px_rgba(var(--theme-shadow)/0.12)]">
@@ -59,7 +69,7 @@ export default function Header() {
               priority
             />
           </div>
-          <div>
+          <div className="hidden sm:block">
             <p className="text-lg font-semibold leading-tight tracking-tight text-theme-primary">
               New Humber
             </p>
@@ -74,9 +84,16 @@ export default function Header() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-theme-text-muted transition-colors duration-200 hover:text-theme-primary"
+              className={`relative text-sm font-medium transition-colors duration-200 ${
+                isActiveLink(link.href)
+                  ? "text-theme-primary"
+                  : "text-theme-text-muted hover:text-theme-primary"
+              }`}
             >
               {link.label}
+              {isActiveLink(link.href) ? (
+                <span className="absolute -bottom-2 left-0 h-0.5 w-full rounded-full bg-theme-secondary" />
+              ) : null}
             </Link>
           ))}
         </nav>
@@ -90,7 +107,7 @@ export default function Header() {
             variant="soft"
             rounded="full"
             iconOnly
-            className="text-theme-primary shadow-[0_12px_28px_rgba(var(--theme-shadow)/0.08)]"
+            className="text-theme-primary "
           >
             <Svg
               name={theme === "dark" ? "sun" : "moon"}
@@ -155,7 +172,11 @@ export default function Header() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-sm font-medium text-theme-text-muted transition-colors duration-200 hover:bg-theme-glass hover:text-theme-primary"
+                  className={`rounded-2xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+                    isActiveLink(link.href)
+                      ? "bg-theme-glass text-theme-primary"
+                      : "text-theme-text-muted hover:bg-theme-glass hover:text-theme-primary"
+                  }`}
                 >
                   {link.label}
                 </Link>

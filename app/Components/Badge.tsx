@@ -11,6 +11,8 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   tone?: BadgeTone;
   size?: BadgeSize;
   rounded?: BadgeRounded;
+  showDot?: boolean;
+  dotClassName?: string;
 };
 
 function cn(...classes: Array<string | undefined | false>) {
@@ -67,6 +69,8 @@ export default function Badge({
   tone = "primary",
   size = "md",
   rounded = "full",
+  showDot = false,
+  dotClassName,
   ...props
 }: BadgeProps) {
   return (
@@ -80,6 +84,15 @@ export default function Badge({
       )}
       {...props}
     >
+      {showDot ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "mr-2 inline-block h-2 w-2 rounded-full bg-theme-secondary shadow-[0_0_10px_rgba(234,88,12,0.7)]",
+            dotClassName,
+          )}
+        />
+      ) : null}
       {children}
     </span>
   );

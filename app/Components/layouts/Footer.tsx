@@ -24,13 +24,11 @@ const categories = [
 
 export default function Footer() {
   return (
-    <footer className="bg-theme-primary text-theme-surface">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:px-10 lg:grid-cols-5 lg:px-12">
-        
-        {/* Logo + Description (2 columns) */}
+    <footer className="bg-[#0f172a] text-theme-surface">
+      <div className="mx-auto grid  gap-10  lg:grid-cols-5 py-4 px-8">
+
         <div className="lg:col-span-2 space-y-5">
           
-          {/* Logo */}
           <div className="flex items-center gap-3">
             <Image
               src="/logo/logo.png" 
@@ -41,9 +39,9 @@ export default function Footer() {
             />
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-white/60">
-                New Humber House
+                New Humber 
               </p>
-              <p className="text-lg font-semibold">Cycle Store</p>
+              <p className="text-lg text-theme-secondary font-semibold">Cycle House</p>
             </div>
           </div>
 
@@ -53,7 +51,7 @@ export default function Footer() {
             with reliability and experience.
           </p>
 
-          {/* Social Icons */}
+
           <div className="flex items-center gap-3">
             <a className="p-2 rounded-full bg-white/10 hover:bg-theme-secondary transition">
               <FactoryIcon size={18} />
@@ -67,14 +65,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Quick Links */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">
+          <h3 className="relative inline-block pb-3 text-sm font-semibold uppercase tracking-wider text-white/60 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-12 after:rounded-full after:bg-theme-secondary">
             Quick Links
           </h3>
           <ul className="mt-5 space-y-3">
             {quickLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className="flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-theme-secondary" />
                 <Link
                   href={link.href}
                   className="text-sm text-white/75 hover:text-theme-secondary transition"
@@ -86,39 +84,41 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">
+          <h3 className="relative inline-block pb-3 text-sm font-semibold uppercase tracking-wider text-white/60 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-12 after:rounded-full after:bg-theme-secondary">
             Contact
           </h3>
 
           <div className="mt-5 space-y-4 text-sm text-white/75">
             <div className="flex items-start gap-3">
-              <MapPin size={18} />
+              
+              <MapPin size={18} className="text-theme-secondary" />
               <p>18, St. Joseph Street, Colombo 14</p>
             </div>
 
             <div className="flex items-center gap-3">
-              <Phone size={18} />
+              
+              <Phone size={18} className="text-theme-secondary" />
               <p>0114 614607</p>
             </div>
 
             <div className="flex items-center gap-3">
-              <Mail size={18} />
+            
+              <Mail size={18} className="text-theme-secondary" />
               <p>halis0301@gmail.com</p>
             </div>
           </div>
         </div>
 
-        {/* Categories */}
         <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-white/60">
+          <h3 className="relative inline-block pb-3 text-sm font-semibold uppercase tracking-wider text-white/60 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-12 after:rounded-full after:bg-theme-secondary">
             Popular Categories
           </h3>
 
           <ul className="mt-5 space-y-3">
             {categories.map((item) => (
-              <li key={item}>
+              <li key={item} className="flex items-center gap-3">
+                <span className="h-1.5 w-1.5 rounded-full bg-theme-secondary" />
                 <span className="text-sm text-white/75 hover:text-theme-secondary cursor-pointer transition">
                   {item}
                 </span>
@@ -128,7 +128,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 text-sm text-white/60 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           
